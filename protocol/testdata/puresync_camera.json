@@ -1,0 +1,722 @@
+[
+  {
+    "name": "stock-mixed-foot-camera0-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 0,
+    "damage": false,
+    "bits": 209,
+    "hex": "0700000002200060000f7ff0000604000806432008808012400000"
+  },
+  {
+    "name": "stock-mixed-foot-camera0-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 0,
+    "damage": true,
+    "bits": 235,
+    "hex": "0700000002200060000f7ff00006040008064320088080124000810016a0"
+  },
+  {
+    "name": "stock-mixed-foot-camera1-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 1,
+    "damage": false,
+    "bits": 215,
+    "hex": "0700000002200060000f7ff0000604000806432008808030840000"
+  },
+  {
+    "name": "stock-mixed-foot-camera1-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 1,
+    "damage": true,
+    "bits": 241,
+    "hex": "0700000002200060000f7ff000060400080643200880803084000204005a80"
+  },
+  {
+    "name": "stock-mixed-foot-camera2-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 2,
+    "damage": false,
+    "bits": 227,
+    "hex": "0700000002200060000f7ff00006040008064320088080401008040000"
+  },
+  {
+    "name": "stock-mixed-foot-camera2-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 2,
+    "damage": true,
+    "bits": 253,
+    "hex": "0700000002200060000f7ff000060400080643200880804010080400204005a8"
+  },
+  {
+    "name": "stock-mixed-foot-camera3-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 3,
+    "damage": false,
+    "bits": 242,
+    "hex": "0700000002200060000f7ff00006040008064320088080e010004001000000"
+  },
+  {
+    "name": "stock-mixed-foot-camera3-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "foot",
+    "bucket": 3,
+    "damage": true,
+    "bits": 268,
+    "hex": "0700000002200060000f7ff00006040008064320088080e010004001000040800b50"
+  },
+  {
+    "name": "stock-mixed-driver-camera0-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 0,
+    "damage": false,
+    "bits": 247,
+    "hex": "0700000000060000f7ff0000604080801240000000000000341c6432004000"
+  },
+  {
+    "name": "stock-mixed-driver-camera0-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 0,
+    "damage": true,
+    "bits": 273,
+    "hex": "0700000000060000f7ff0000604080801240000000000000341d02002d590c80100000"
+  },
+  {
+    "name": "stock-mixed-driver-camera1-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 1,
+    "damage": false,
+    "bits": 253,
+    "hex": "0700000000060000f7ff000060408080308400000000000000d07190c8010000"
+  },
+  {
+    "name": "stock-mixed-driver-camera1-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 1,
+    "damage": true,
+    "bits": 279,
+    "hex": "0700000000060000f7ff000060408080308400000000000000d0740800b56432004000"
+  },
+  {
+    "name": "stock-mixed-driver-camera2-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 2,
+    "damage": false,
+    "bits": 265,
+    "hex": "0700000000060000f7ff000060408080401008040000000000000d07190c80100000"
+  },
+  {
+    "name": "stock-mixed-driver-camera2-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 2,
+    "damage": true,
+    "bits": 291,
+    "hex": "0700000000060000f7ff000060408080401008040000000000000d0740800b564320040000"
+  },
+  {
+    "name": "stock-mixed-driver-camera3-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 3,
+    "damage": false,
+    "bits": 280,
+    "hex": "0700000000060000f7ff000060408080e010004001000000000000001a0e3219002000"
+  },
+  {
+    "name": "stock-mixed-driver-camera3-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "driver",
+    "bucket": 3,
+    "damage": true,
+    "bits": 306,
+    "hex": "0700000000060000f7ff000060408080e010004001000000000000001a0e810016ac8640080000"
+  },
+  {
+    "name": "stock-mixed-passenger-camera0-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": false,
+    "bits": 176,
+    "hex": "0700000000060000f7ff000060408080124132190020"
+  },
+  {
+    "name": "stock-mixed-passenger-camera0-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": true,
+    "bits": 202,
+    "hex": "0700000000060000f7ff0000604080801241810016ac86400800"
+  },
+  {
+    "name": "stock-mixed-passenger-camera1-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": false,
+    "bits": 182,
+    "hex": "0700000000060000f7ff000060408080308404c8640080"
+  },
+  {
+    "name": "stock-mixed-passenger-camera1-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": true,
+    "bits": 208,
+    "hex": "0700000000060000f7ff00006040808030840604005ab2190020"
+  },
+  {
+    "name": "stock-mixed-passenger-camera2-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": false,
+    "bits": 194,
+    "hex": "0700000000060000f7ff000060408080401008044c86400800"
+  },
+  {
+    "name": "stock-mixed-passenger-camera2-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": true,
+    "bits": 220,
+    "hex": "0700000000060000f7ff00006040808040100804604005ab21900200"
+  },
+  {
+    "name": "stock-mixed-passenger-camera3-damage0",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": false,
+    "bits": 209,
+    "hex": "0700000000060000f7ff000060408080e01000400100990c801000"
+  },
+  {
+    "name": "stock-mixed-passenger-camera3-damage1",
+    "neon": false,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": true,
+    "bits": 235,
+    "hex": "0700000000060000f7ff000060408080e01000400100c0800b5643200400"
+  },
+  {
+    "name": "stock-foot-camera0-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 0,
+    "damage": false,
+    "bits": 212,
+    "hex": "070000000088000c0001effe0000c0800100c86401101002480000"
+  },
+  {
+    "name": "stock-foot-camera0-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 0,
+    "damage": true,
+    "bits": 238,
+    "hex": "070000000088000c0001effe0000c0800100c864011010024800102002d4"
+  },
+  {
+    "name": "stock-foot-camera1-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 1,
+    "damage": false,
+    "bits": 218,
+    "hex": "070000000088000c0001effe0000c0800100c8640110100610800000"
+  },
+  {
+    "name": "stock-foot-camera1-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 1,
+    "damage": true,
+    "bits": 244,
+    "hex": "070000000088000c0001effe0000c0800100c8640110100610800040800b50"
+  },
+  {
+    "name": "stock-foot-camera2-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 2,
+    "damage": false,
+    "bits": 230,
+    "hex": "070000000088000c0001effe0000c0800100c864011010080201008000"
+  },
+  {
+    "name": "stock-foot-camera2-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 2,
+    "damage": true,
+    "bits": 256,
+    "hex": "070000000088000c0001effe0000c0800100c8640110100802010080040800b5"
+  },
+  {
+    "name": "stock-foot-camera3-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 3,
+    "damage": false,
+    "bits": 245,
+    "hex": "070000000088000c0001effe0000c0800100c8640110101c02000800200000"
+  },
+  {
+    "name": "stock-foot-camera3-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "foot",
+    "bucket": 3,
+    "damage": true,
+    "bits": 271,
+    "hex": "070000000088000c0001effe0000c0800100c8640110101c0200080020000810016a"
+  },
+  {
+    "name": "stock-driver-camera0-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 0,
+    "damage": false,
+    "bits": 282,
+    "hex": "0700000026c04000000180003dffc0001810202004900000000000000d07190c80100000"
+  },
+  {
+    "name": "stock-driver-camera0-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 0,
+    "damage": true,
+    "bits": 308,
+    "hex": "0700000026c04000000180003dffc0001810202004900000000000000d0740800b564320040000"
+  },
+  {
+    "name": "stock-driver-camera1-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 1,
+    "damage": false,
+    "bits": 288,
+    "hex": "0700000026c04000000180003dffc000181020200c2100000000000000341c6432004000"
+  },
+  {
+    "name": "stock-driver-camera1-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 1,
+    "damage": true,
+    "bits": 314,
+    "hex": "0700000026c04000000180003dffc000181020200c2100000000000000341d02002d590c80100000"
+  },
+  {
+    "name": "stock-driver-camera2-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 2,
+    "damage": false,
+    "bits": 300,
+    "hex": "0700000026c04000000180003dffc00018102020100402010000000000000341c64320040000"
+  },
+  {
+    "name": "stock-driver-camera2-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 2,
+    "damage": true,
+    "bits": 326,
+    "hex": "0700000026c04000000180003dffc00018102020100402010000000000000341d02002d590c8010000"
+  },
+  {
+    "name": "stock-driver-camera3-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 3,
+    "damage": false,
+    "bits": 315,
+    "hex": "0700000026c04000000180003dffc0001810202038040010004000000000000006838c8640080000"
+  },
+  {
+    "name": "stock-driver-camera3-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "driver",
+    "bucket": 3,
+    "damage": true,
+    "bits": 341,
+    "hex": "0700000026c04000000180003dffc000181020203804001000400000000000000683a04005ab2190020000"
+  },
+  {
+    "name": "stock-passenger-camera0-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": false,
+    "bits": 211,
+    "hex": "0700000026c04000000180003dffc0001810202004904c86400800"
+  },
+  {
+    "name": "stock-passenger-camera0-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": true,
+    "bits": 237,
+    "hex": "0700000026c04000000180003dffc000181020200490604005ab21900200"
+  },
+  {
+    "name": "stock-passenger-camera1-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": false,
+    "bits": 217,
+    "hex": "0700000026c04000000180003dffc000181020200c21013219002000"
+  },
+  {
+    "name": "stock-passenger-camera1-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": true,
+    "bits": 243,
+    "hex": "0700000026c04000000180003dffc000181020200c2101810016ac86400800"
+  },
+  {
+    "name": "stock-passenger-camera2-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": false,
+    "bits": 229,
+    "hex": "0700000026c04000000180003dffc00018102020100402011321900200"
+  },
+  {
+    "name": "stock-passenger-camera2-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": true,
+    "bits": 255,
+    "hex": "0700000026c04000000180003dffc00018102020100402011810016ac8640080"
+  },
+  {
+    "name": "stock-passenger-camera3-damage0",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": false,
+    "bits": 244,
+    "hex": "0700000026c04000000180003dffc000181020203804001000402643200400"
+  },
+  {
+    "name": "stock-passenger-camera3-damage1",
+    "neon": false,
+    "version": 143,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": true,
+    "bits": 270,
+    "hex": "0700000026c04000000180003dffc00018102020380400100040302002d590c80100"
+  },
+  {
+    "name": "neon-foot-camera0-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 0,
+    "damage": false,
+    "bits": 218,
+    "hex": "0700000000204000c0000f7ff8000302000403219004404009200000"
+  },
+  {
+    "name": "neon-foot-camera0-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 0,
+    "damage": true,
+    "bits": 244,
+    "hex": "0700000000204000c0000f7ff8000302000403219004404009200040800b50"
+  },
+  {
+    "name": "neon-foot-camera1-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 1,
+    "damage": false,
+    "bits": 224,
+    "hex": "0700000000204000c0000f7ff8000302000403219004404018420000"
+  },
+  {
+    "name": "neon-foot-camera1-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 1,
+    "damage": true,
+    "bits": 250,
+    "hex": "0700000000204000c0000f7ff800030200040321900440401842000102002d40"
+  },
+  {
+    "name": "neon-foot-camera2-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 2,
+    "damage": false,
+    "bits": 236,
+    "hex": "0700000000204000c0000f7ff80003020004032190044040200804020000"
+  },
+  {
+    "name": "neon-foot-camera2-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 2,
+    "damage": true,
+    "bits": 262,
+    "hex": "0700000000204000c0000f7ff800030200040321900440402008040200102002d4"
+  },
+  {
+    "name": "neon-foot-camera3-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 3,
+    "damage": false,
+    "bits": 254,
+    "hex": "0700000000204000c0000f7ff800030200040321900440407008001000200000"
+  },
+  {
+    "name": "neon-foot-camera3-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "foot",
+    "bucket": 3,
+    "damage": true,
+    "bits": 280,
+    "hex": "0700000000204000c0000f7ff8000302000403219004404070080010002000040800b5"
+  },
+  {
+    "name": "neon-driver-camera0-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 0,
+    "damage": false,
+    "bits": 284,
+    "hex": "0700000026c04000000180001efff0000604080801240000000000000341c64320040000"
+  },
+  {
+    "name": "neon-driver-camera0-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 0,
+    "damage": true,
+    "bits": 310,
+    "hex": "0700000026c04000000180001efff0000604080801240000000000000341d02002d590c8010000"
+  },
+  {
+    "name": "neon-driver-camera1-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 1,
+    "damage": false,
+    "bits": 290,
+    "hex": "0700000026c04000000180001efff000060408080308400000000000000d07190c80100000"
+  },
+  {
+    "name": "neon-driver-camera1-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 1,
+    "damage": true,
+    "bits": 316,
+    "hex": "0700000026c04000000180001efff000060408080308400000000000000d0740800b564320040000"
+  },
+  {
+    "name": "neon-driver-camera2-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 2,
+    "damage": false,
+    "bits": 302,
+    "hex": "0700000026c04000000180001efff000060408080401008040000000000000d07190c8010000"
+  },
+  {
+    "name": "neon-driver-camera2-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 2,
+    "damage": true,
+    "bits": 328,
+    "hex": "0700000026c04000000180001efff000060408080401008040000000000000d0740800b56432004000"
+  },
+  {
+    "name": "neon-driver-camera3-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 3,
+    "damage": false,
+    "bits": 320,
+    "hex": "0700000026c04000000180001efff000060408080e010002000400000000000000341c6432004000"
+  },
+  {
+    "name": "neon-driver-camera3-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "driver",
+    "bucket": 3,
+    "damage": true,
+    "bits": 346,
+    "hex": "0700000026c04000000180001efff000060408080e010002000400000000000000341d02002d590c80100000"
+  },
+  {
+    "name": "neon-passenger-camera0-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": false,
+    "bits": 213,
+    "hex": "0700000026c04000000180001efff0000604080801241321900200"
+  },
+  {
+    "name": "neon-passenger-camera0-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 0,
+    "damage": true,
+    "bits": 239,
+    "hex": "0700000026c04000000180001efff0000604080801241810016ac8640080"
+  },
+  {
+    "name": "neon-passenger-camera1-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": false,
+    "bits": 219,
+    "hex": "0700000026c04000000180001efff000060408080308404c86400800"
+  },
+  {
+    "name": "neon-passenger-camera1-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 1,
+    "damage": true,
+    "bits": 245,
+    "hex": "0700000026c04000000180001efff00006040808030840604005ab21900200"
+  },
+  {
+    "name": "neon-passenger-camera2-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": false,
+    "bits": 231,
+    "hex": "0700000026c04000000180001efff000060408080401008044c8640080"
+  },
+  {
+    "name": "neon-passenger-camera2-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 2,
+    "damage": true,
+    "bits": 257,
+    "hex": "0700000026c04000000180001efff00006040808040100804604005ab219002000"
+  },
+  {
+    "name": "neon-passenger-camera3-damage0",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": false,
+    "bits": 249,
+    "hex": "0700000026c04000000180001efff000060408080e0100020004013219002000"
+  },
+  {
+    "name": "neon-passenger-camera3-damage1",
+    "neon": true,
+    "version": 61,
+    "family": "passenger",
+    "bucket": 3,
+    "damage": true,
+    "bits": 275,
+    "hex": "0700000026c04000000180001efff000060408080e010002000401810016ac86400800"
+  }
+]

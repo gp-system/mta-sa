@@ -1,0 +1,1826 @@
+[
+  {
+    "name": "stock-mixed-car",
+    "variant": "car",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 52,
+      "hex": "0c817f00800880"
+    },
+    "output": {
+      "bits": 69,
+      "hex": "02000640bf80400440"
+    },
+    "digitalOutput": {
+      "bits": 69,
+      "hex": "02000640bf80400440"
+    }
+  },
+  {
+    "name": "stock-mixed-hydraulics",
+    "variant": "hydraulics",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f00800880080ff7f0"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    },
+    "entityHydraulics": {
+      "bits": 440,
+      "hex": "f10000810080003070c00400180003dffc000181000000000000002f41cffffffc000000000003fffc000055d39155d1d15388080a0480"
+    },
+    "entityBoth": {
+      "bits": 448,
+      "hex": "f10000810080003070c00400180003dffc000181000000000000002f41cffffffc000000000003fffc00008295d39155d1d15388080a0480"
+    }
+  },
+  {
+    "name": "stock-mixed-firetruck",
+    "variant": "firetruck",
+    "neon": false,
+    "version": 61,
+    "model": 407,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-mixed-rhino",
+    "variant": "rhino",
+    "neon": false,
+    "version": 61,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-mixed-swat",
+    "variant": "swat",
+    "neon": false,
+    "version": 61,
+    "model": 601,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-mixed-turret-hydraulics",
+    "variant": "turret-hydraulics",
+    "neon": false,
+    "version": 61,
+    "model": 432,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 116,
+      "hex": "0c817f008008800c000400080ff7f0"
+    },
+    "output": {
+      "bits": 133,
+      "hex": "02000640bf80400440060002000407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 133,
+      "hex": "02000640bf80400440060002000407fbf8"
+    }
+  },
+  {
+    "name": "stock-mixed-turret-boundaries",
+    "variant": "turret-boundaries",
+    "neon": false,
+    "version": 61,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -32768,
+    "turretYRaw": 32767,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f00800880080ff7f0"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    }
+  },
+  {
+    "name": "stock-mixed-hunter",
+    "variant": "hunter",
+    "neon": false,
+    "version": 61,
+    "model": 425,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-mixed-plane",
+    "variant": "plane",
+    "neon": false,
+    "version": 61,
+    "model": 511,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-mixed-vortex",
+    "variant": "vortex",
+    "neon": false,
+    "version": 61,
+    "model": 539,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-mixed-aircraft-hydraulics",
+    "variant": "aircraft-hydraulics",
+    "neon": false,
+    "version": 61,
+    "model": 425,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 86,
+      "hex": "0c817f00800880080ff7f8"
+    },
+    "output": {
+      "bits": 103,
+      "hex": "02000640bf804004400407fbfc"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "02000640bf804004400407fbfc"
+    }
+  },
+  {
+    "name": "stock-mixed-driver-weapon",
+    "variant": "driver-weapon",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 214,
+      "hex": "1e817f00800888e24f65df60001007e00000080000080809979808"
+    },
+    "output": {
+      "bits": 222,
+      "hex": "02000f40bf804004424f65df60001007e00000080000080809979808"
+    },
+    "digitalOutput": {
+      "bits": 222,
+      "hex": "02000f40bf804004424f65df60001007e00000080000080809979808"
+    }
+  },
+  {
+    "name": "stock-mixed-driver-unarmed",
+    "variant": "driver-unarmed",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "unarmed",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 53,
+      "hex": "1e817f00800880"
+    },
+    "output": {
+      "bits": 73,
+      "hex": "02000f40bf8040044000"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "02000f40bf8040044000"
+    }
+  },
+  {
+    "name": "stock-mixed-passenger-weapon",
+    "variant": "passenger-weapon",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 214,
+      "hex": "1e817f00800808e24f65df60001007e00000080000080809979808"
+    },
+    "output": {
+      "bits": 222,
+      "hex": "02000f40bf804004024f65df60001007e00000080000080809979808"
+    },
+    "digitalOutput": {
+      "bits": 222,
+      "hex": "02000f40bf804004024f65df60001007e00000080000080809979808"
+    }
+  },
+  {
+    "name": "stock-mixed-passenger",
+    "variant": "passenger",
+    "neon": false,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 52,
+      "hex": "0c817f00800800"
+    },
+    "output": {
+      "bits": 69,
+      "hex": "02000640bf80400400"
+    },
+    "digitalOutput": {
+      "bits": 69,
+      "hex": "02000640bf80400400"
+    }
+  },
+  {
+    "name": "stock-pre-analog-car",
+    "variant": "car",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 52,
+      "hex": "0c817f00800880"
+    },
+    "output": {
+      "bits": 69,
+      "hex": "02000640bf80400440"
+    },
+    "digitalOutput": {
+      "bits": 69,
+      "hex": "02000640bf80400440"
+    }
+  },
+  {
+    "name": "stock-pre-analog-hydraulics",
+    "variant": "hydraulics",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f00800880080ff7f0"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    }
+  },
+  {
+    "name": "stock-pre-analog-firetruck",
+    "variant": "firetruck",
+    "neon": false,
+    "version": 110,
+    "model": 407,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-pre-analog-rhino",
+    "variant": "rhino",
+    "neon": false,
+    "version": 110,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-pre-analog-swat",
+    "variant": "swat",
+    "neon": false,
+    "version": 110,
+    "model": 601,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f008008800c000400"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf8040044006000200"
+    }
+  },
+  {
+    "name": "stock-pre-analog-turret-hydraulics",
+    "variant": "turret-hydraulics",
+    "neon": false,
+    "version": 110,
+    "model": 432,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 116,
+      "hex": "0c817f008008800c000400080ff7f0"
+    },
+    "output": {
+      "bits": 133,
+      "hex": "02000640bf80400440060002000407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 133,
+      "hex": "02000640bf80400440060002000407fbf8"
+    }
+  },
+  {
+    "name": "stock-pre-analog-turret-boundaries",
+    "variant": "turret-boundaries",
+    "neon": false,
+    "version": 110,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -32768,
+    "turretYRaw": 32767,
+    "input": {
+      "bits": 84,
+      "hex": "0c817f00800880080ff7f0"
+    },
+    "output": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    },
+    "digitalOutput": {
+      "bits": 101,
+      "hex": "02000640bf804004400407fbf8"
+    }
+  },
+  {
+    "name": "stock-pre-analog-hunter",
+    "variant": "hunter",
+    "neon": false,
+    "version": 110,
+    "model": 425,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-pre-analog-plane",
+    "variant": "plane",
+    "neon": false,
+    "version": 110,
+    "model": 511,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-pre-analog-vortex",
+    "variant": "vortex",
+    "neon": false,
+    "version": 110,
+    "model": 539,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 54,
+      "hex": "0c817f00800888"
+    },
+    "output": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "02000640bf80400444"
+    }
+  },
+  {
+    "name": "stock-pre-analog-aircraft-hydraulics",
+    "variant": "aircraft-hydraulics",
+    "neon": false,
+    "version": 110,
+    "model": 425,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 86,
+      "hex": "0c817f00800880080ff7f8"
+    },
+    "output": {
+      "bits": 103,
+      "hex": "02000640bf804004400407fbfc"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "02000640bf804004400407fbfc"
+    }
+  },
+  {
+    "name": "stock-pre-analog-driver-weapon",
+    "variant": "driver-weapon",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 214,
+      "hex": "1e817f00800888e24f65df60001007e00000080000080809979808"
+    },
+    "output": {
+      "bits": 222,
+      "hex": "02000f40bf804004424f65df60001007e00000080000080809979808"
+    },
+    "digitalOutput": {
+      "bits": 222,
+      "hex": "02000f40bf804004424f65df60001007e00000080000080809979808"
+    }
+  },
+  {
+    "name": "stock-pre-analog-driver-unarmed",
+    "variant": "driver-unarmed",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "unarmed",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 53,
+      "hex": "1e817f00800880"
+    },
+    "output": {
+      "bits": 73,
+      "hex": "02000f40bf8040044000"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "02000f40bf8040044000"
+    }
+  },
+  {
+    "name": "stock-pre-analog-passenger-weapon",
+    "variant": "passenger-weapon",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 214,
+      "hex": "1e817f00800808e24f65df60001007e00000080000080809979808"
+    },
+    "output": {
+      "bits": 222,
+      "hex": "02000f40bf804004024f65df60001007e00000080000080809979808"
+    },
+    "digitalOutput": {
+      "bits": 222,
+      "hex": "02000f40bf804004024f65df60001007e00000080000080809979808"
+    }
+  },
+  {
+    "name": "stock-pre-analog-passenger",
+    "variant": "passenger",
+    "neon": false,
+    "version": 110,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 52,
+      "hex": "0c817f00800800"
+    },
+    "output": {
+      "bits": 69,
+      "hex": "02000640bf80400400"
+    },
+    "digitalOutput": {
+      "bits": 69,
+      "hex": "02000640bf80400400"
+    }
+  },
+  {
+    "name": "stock-analog-car",
+    "variant": "car",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200220"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100110"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100110"
+    }
+  },
+  {
+    "name": "stock-analog-hydraulics",
+    "variant": "hydraulics",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    }
+  },
+  {
+    "name": "stock-analog-firetruck",
+    "variant": "firetruck",
+    "neon": false,
+    "version": 111,
+    "model": 407,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-analog-rhino",
+    "variant": "rhino",
+    "neon": false,
+    "version": 111,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-analog-swat",
+    "variant": "swat",
+    "neon": false,
+    "version": 111,
+    "model": 601,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-analog-turret-hydraulics",
+    "variant": "turret-hydraulics",
+    "neon": false,
+    "version": 111,
+    "model": 432,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 134,
+      "hex": "0ca060205fc0200220030001000203fdfc"
+    },
+    "output": {
+      "bits": 151,
+      "hex": "0200065030102fe0100110018000800101fefe"
+    },
+    "digitalOutput": {
+      "bits": 135,
+      "hex": "020006102fe0100110018000800101fefe"
+    }
+  },
+  {
+    "name": "stock-analog-turret-boundaries",
+    "variant": "turret-boundaries",
+    "neon": false,
+    "version": 111,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -32768,
+    "turretYRaw": 32767,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    }
+  },
+  {
+    "name": "stock-analog-hunter",
+    "variant": "hunter",
+    "neon": false,
+    "version": 111,
+    "model": 425,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-analog-plane",
+    "variant": "plane",
+    "neon": false,
+    "version": 111,
+    "model": 511,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-analog-vortex",
+    "variant": "vortex",
+    "neon": false,
+    "version": 111,
+    "model": 539,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-analog-aircraft-hydraulics",
+    "variant": "aircraft-hydraulics",
+    "neon": false,
+    "version": 111,
+    "model": 425,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 104,
+      "hex": "0ca060205fc02002200203fdfe"
+    },
+    "output": {
+      "bits": 121,
+      "hex": "0200065030102fe01001100101feff00"
+    },
+    "digitalOutput": {
+      "bits": 105,
+      "hex": "020006102fe01001100101feff00"
+    }
+  },
+  {
+    "name": "stock-analog-driver-weapon",
+    "variant": "driver-weapon",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002223893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010011093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010011093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "stock-analog-driver-unarmed",
+    "variant": "driver-unarmed",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "unarmed",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 71,
+      "hex": "1ea060205fc0200220"
+    },
+    "output": {
+      "bits": 91,
+      "hex": "02000f5030102fe010011000"
+    },
+    "digitalOutput": {
+      "bits": 75,
+      "hex": "02000f102fe010011000"
+    }
+  },
+  {
+    "name": "stock-analog-passenger-weapon",
+    "variant": "passenger-weapon",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002023893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010010093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010010093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "stock-analog-passenger",
+    "variant": "passenger",
+    "neon": false,
+    "version": 111,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200200"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100100"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100100"
+    }
+  },
+  {
+    "name": "stock-car",
+    "variant": "car",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200220"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100110"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100110"
+    }
+  },
+  {
+    "name": "stock-hydraulics",
+    "variant": "hydraulics",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    },
+    "entityHydraulics": {
+      "bits": 443,
+      "hex": "f100008100800030786002000c0001effe0000c08000000000000017a0e1ffffff8000000000007fff80000aba722aba3a2a710101409000"
+    },
+    "entityBoth": {
+      "bits": 451,
+      "hex": "f100008100800030786002000c0001effe0000c08000000000000017a0e1ffffff8000000000007fff80001052ba722aba3a2a710101409000"
+    }
+  },
+  {
+    "name": "stock-firetruck",
+    "variant": "firetruck",
+    "neon": false,
+    "version": 143,
+    "model": 407,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-rhino",
+    "variant": "rhino",
+    "neon": false,
+    "version": 143,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-swat",
+    "variant": "swat",
+    "neon": false,
+    "version": 143,
+    "model": 601,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "stock-turret-hydraulics",
+    "variant": "turret-hydraulics",
+    "neon": false,
+    "version": 143,
+    "model": 432,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 134,
+      "hex": "0ca060205fc0200220030001000203fdfc"
+    },
+    "output": {
+      "bits": 151,
+      "hex": "0200065030102fe0100110018000800101fefe"
+    },
+    "digitalOutput": {
+      "bits": 135,
+      "hex": "020006102fe0100110018000800101fefe"
+    }
+  },
+  {
+    "name": "stock-turret-boundaries",
+    "variant": "turret-boundaries",
+    "neon": false,
+    "version": 143,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -32768,
+    "turretYRaw": 32767,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    }
+  },
+  {
+    "name": "stock-hunter",
+    "variant": "hunter",
+    "neon": false,
+    "version": 143,
+    "model": 425,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-plane",
+    "variant": "plane",
+    "neon": false,
+    "version": 143,
+    "model": 511,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-vortex",
+    "variant": "vortex",
+    "neon": false,
+    "version": 143,
+    "model": 539,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "stock-aircraft-hydraulics",
+    "variant": "aircraft-hydraulics",
+    "neon": false,
+    "version": 143,
+    "model": 425,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 104,
+      "hex": "0ca060205fc02002200203fdfe"
+    },
+    "output": {
+      "bits": 121,
+      "hex": "0200065030102fe01001100101feff00"
+    },
+    "digitalOutput": {
+      "bits": 105,
+      "hex": "020006102fe01001100101feff00"
+    }
+  },
+  {
+    "name": "stock-driver-weapon",
+    "variant": "driver-weapon",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002223893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010011093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010011093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "stock-driver-unarmed",
+    "variant": "driver-unarmed",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "unarmed",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 71,
+      "hex": "1ea060205fc0200220"
+    },
+    "output": {
+      "bits": 91,
+      "hex": "02000f5030102fe010011000"
+    },
+    "digitalOutput": {
+      "bits": 75,
+      "hex": "02000f102fe010011000"
+    }
+  },
+  {
+    "name": "stock-passenger-weapon",
+    "variant": "passenger-weapon",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002023893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010010093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010010093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "stock-passenger",
+    "variant": "passenger",
+    "neon": false,
+    "version": 143,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200200"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100100"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100100"
+    }
+  },
+  {
+    "name": "neon-car",
+    "variant": "car",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200220"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100110"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100110"
+    }
+  },
+  {
+    "name": "neon-hydraulics",
+    "variant": "hydraulics",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    },
+    "entityHydraulics": {
+      "bits": 453,
+      "hex": "f100008100800030786002000c0000f7ff800030200000000000004d80e8387fffffe000000000001fffe00002ae9c8aae8e8a9c4040502400"
+    },
+    "entityBoth": {
+      "bits": 461,
+      "hex": "f100008100800030786002000c0000f7ff800030200000000000004d80e8387fffffe000000000001fffe0000414ae9c8aae8e8a9c4040502400"
+    }
+  },
+  {
+    "name": "neon-firetruck",
+    "variant": "firetruck",
+    "neon": true,
+    "version": 61,
+    "model": 407,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "neon-rhino",
+    "variant": "rhino",
+    "neon": true,
+    "version": 61,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "neon-swat",
+    "variant": "swat",
+    "neon": true,
+    "version": 61,
+    "model": 601,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc020022003000100"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe010011001800080"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe010011001800080"
+    }
+  },
+  {
+    "name": "neon-turret-hydraulics",
+    "variant": "turret-hydraulics",
+    "neon": true,
+    "version": 61,
+    "model": 432,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 134,
+      "hex": "0ca060205fc0200220030001000203fdfc"
+    },
+    "output": {
+      "bits": 151,
+      "hex": "0200065030102fe0100110018000800101fefe"
+    },
+    "digitalOutput": {
+      "bits": 135,
+      "hex": "020006102fe0100110018000800101fefe"
+    }
+  },
+  {
+    "name": "neon-turret-boundaries",
+    "variant": "turret-boundaries",
+    "neon": true,
+    "version": 61,
+    "model": 432,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -32768,
+    "turretYRaw": 32767,
+    "input": {
+      "bits": 102,
+      "hex": "0ca060205fc02002200203fdfc"
+    },
+    "output": {
+      "bits": 119,
+      "hex": "0200065030102fe01001100101fefe"
+    },
+    "digitalOutput": {
+      "bits": 103,
+      "hex": "020006102fe01001100101fefe"
+    }
+  },
+  {
+    "name": "neon-hunter",
+    "variant": "hunter",
+    "neon": true,
+    "version": 61,
+    "model": 425,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "neon-plane",
+    "variant": "plane",
+    "neon": true,
+    "version": 61,
+    "model": 511,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "neon-vortex",
+    "variant": "vortex",
+    "neon": true,
+    "version": 61,
+    "model": 539,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 72,
+      "hex": "0ca060205fc0200222"
+    },
+    "output": {
+      "bits": 89,
+      "hex": "0200065030102fe010011100"
+    },
+    "digitalOutput": {
+      "bits": 73,
+      "hex": "020006102fe010011100"
+    }
+  },
+  {
+    "name": "neon-aircraft-hydraulics",
+    "variant": "aircraft-hydraulics",
+    "neon": true,
+    "version": 61,
+    "model": 425,
+    "hydraulics": true,
+    "vehicle": true,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 104,
+      "hex": "0ca060205fc02002200203fdfe"
+    },
+    "output": {
+      "bits": 121,
+      "hex": "0200065030102fe01001100101feff00"
+    },
+    "digitalOutput": {
+      "bits": 105,
+      "hex": "020006102fe01001100101feff00"
+    }
+  },
+  {
+    "name": "neon-driver-weapon",
+    "variant": "driver-weapon",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002223893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010011093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010011093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "neon-driver-unarmed",
+    "variant": "driver-unarmed",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": true,
+    "weapon": "unarmed",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 71,
+      "hex": "1ea060205fc0200220"
+    },
+    "output": {
+      "bits": 91,
+      "hex": "02000f5030102fe010011000"
+    },
+    "digitalOutput": {
+      "bits": 75,
+      "hex": "02000f102fe010011000"
+    }
+  },
+  {
+    "name": "neon-passenger-weapon",
+    "variant": "passenger-weapon",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "weapon",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 232,
+      "hex": "1ea060205fc02002023893d977d8000401f8000002000002020265e602"
+    },
+    "output": {
+      "bits": 240,
+      "hex": "02000f5030102fe010010093d977d8000401f8000002000002020265e602"
+    },
+    "digitalOutput": {
+      "bits": 224,
+      "hex": "02000f102fe010010093d977d8000401f8000002000002020265e602"
+    }
+  },
+  {
+    "name": "neon-passenger",
+    "variant": "passenger",
+    "neon": true,
+    "version": 61,
+    "model": 411,
+    "hydraulics": false,
+    "vehicle": false,
+    "weapon": "none",
+    "turretXRaw": -16384,
+    "turretYRaw": 16384,
+    "input": {
+      "bits": 70,
+      "hex": "0ca060205fc0200200"
+    },
+    "output": {
+      "bits": 87,
+      "hex": "0200065030102fe0100100"
+    },
+    "digitalOutput": {
+      "bits": 71,
+      "hex": "020006102fe0100100"
+    }
+  }
+]
