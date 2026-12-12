@@ -526,32 +526,7 @@ func (s *Engine) handle(ctx Context, event transport.Event) (bool, error) {
 	case protocol.PacketCommand:
 		return true, s.handleCommand(ctx, player, event.Payload)
 	case protocol.PacketPlayerQuit, protocol.PacketPlayerTimeout:
-		s.streamMu.Lock()
-		s.mu.Lock()
-		copy := clonePlayer(*player)
-		delete(s.players, event.ClientID)
-		delete(s.known, event.ClientID)
-		delete(s.elementGroups, copy.ElementID)
-		delete(s.groupShares, copy.ElementID)
-		delete(s.elementVisibleTo, copy.ElementID)
-		for _, visibility := range s.elementVisibleTo {
-			delete(visibility, event.ClientID)
-		}
-		for _, limits := range s.recipientLimits {
-			delete(limits, event.ClientID)
-		}
-		delete(s.vehicleActions, event.ClientID)
-		delete(s.startedResources, event.ClientID)
-		delete(s.resourceStates, event.ClientID)
-		delete(s.resourceOverrides, event.ClientID)
-		delete(s.resourceNextID, event.ClientID)
-		delete(s.pickupContacts, event.ClientID)
-		s.mu.Unlock()
-		streamErr := s.reconcileStreamsLocked()
-		s.streamMu.Unlock()
-		s.input.cleanup(event.ClientID)
-		s.handler.OnPlayerDisconnect(ctx, copy, event.PacketID)
-		return true, streamErr
+		return true, s.disconnectPlayer(ctx, event.ClientID, player, event.PacketID, nil)
 	default:
 		s.mu.RLock()
 		copy := clonePlayer(*player)
@@ -981,4 +956,73 @@ func (s *Engine) handleResourceAck(ctx Context, player *Player, payload []byte) 
 	instance.operation.finish(player.ID, true, nil)
 	s.handler.OnResourceReady(ctx, copy, instance.item)
 	return nil
+}
+
+func (s *Engine) KickPlayer(ctx Context, id transport.ClientID, args ...string) error {
+	responsible, reason := "Console", ""
+	switch len(args) {
+	case 0:
+	case 1:
+		reason = args[0]
+	case 2:
+		responsible, reason = args[0], args[1]
+	default:
+		return fmt.Errorf("kick expects at most two strings")
+	}
+	packet, err := protocol.EncodePlayerKick(responsible, reason)
+	if err != nil {
+		return err
+	}
+	return s.disconnectPlayer(ctx, id, nil, protocol.PacketServerDisconnected, &packet)
+}
+
+func (s *Engine) disconnectPlayer(ctx Context, id transport.ClientID, expected *Player, cause protocol.PacketID, packet *protocol.OutboundPacket) error {
+	s.streamMu.Lock()
+	s.mu.Lock()
+	player := s.players[id]
+	if player == nil || (expected != nil && player != expected) {
+		s.mu.Unlock()
+		s.streamMu.Unlock()
+		return fmt.Errorf("player %d is no longer connected", id)
+	}
+	var kicked protocol.ElementID
+	if packet != nil {
+		kicked = player.ElementID
+		version := player.WireVersion
+		s.mu.Unlock()
+		if err := s.send(id, version, *packet); err != nil {
+			s.streamMu.Unlock()
+			return err
+		}
+		s.mu.Lock()
+		if s.players[id] != player {
+			s.mu.Unlock()
+			s.streamMu.Unlock()
+			return fmt.Errorf("player %d connection changed", id)
+		}
+	}
+	copy := clonePlayer(*player)
+	delete(s.players, id)
+	delete(s.known, id)
+	delete(s.elementGroups, copy.ElementID)
+	delete(s.groupShares, copy.ElementID)
+	delete(s.elementVisibleTo, copy.ElementID)
+	for _, visibility := range s.elementVisibleTo {
+		delete(visibility, id)
+	}
+	for _, limits := range s.recipientLimits {
+		delete(limits, id)
+	}
+	delete(s.vehicleActions, id)
+	delete(s.startedResources, id)
+	delete(s.resourceStates, id)
+	delete(s.resourceOverrides, id)
+	delete(s.resourceNextID, id)
+	delete(s.pickupContacts, id)
+	s.mu.Unlock()
+	streamErr := s.reconcileRemovalLocked(kicked)
+	s.streamMu.Unlock()
+	s.input.cleanup(id)
+	s.handler.OnPlayerDisconnect(ctx, copy, cause)
+	return streamErr
 }

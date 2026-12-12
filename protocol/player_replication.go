@@ -87,12 +87,19 @@ func EncodePlayerList(profile Profile, version uint16, p PlayerEntity) (Outbound
 	return OutboundPacket{ID: PacketPlayerList, Payload: w.Bytes(), Priority: PriorityHigh, Reliability: ReliableOrdered}, nil
 }
 func EncodePlayerRemove(id ElementID) (OutboundPacket, error) {
+	return EncodePlayerQuit(id, false)
+}
+func EncodePlayerQuit(id ElementID, kicked bool) (OutboundPacket, error) {
 	if id == 0 || id > MaxElementID {
 		return OutboundPacket{}, fmt.Errorf("player quit: invalid ID")
 	}
 	w := &Writer{}
 	w.ElementID(id)
-	w.Uint32Capped(0, 3)
+	if kicked {
+		w.Uint32Capped(1, 3)
+	} else {
+		w.Uint32Capped(0, 3)
+	}
 	return OutboundPacket{ID: PacketPlayerQuit, Payload: w.Bytes(), Priority: PriorityHigh, Reliability: ReliableOrdered}, nil
 }
 func EncodePlayerWasted(id ElementID, context byte, p PlayerWasted) (OutboundPacket, error) {
@@ -115,4 +122,25 @@ func positionBits(p Profile) int {
 		return 25
 	}
 	return 24
+}
+
+func EncodePlayerKick(responsible, reason string) (OutboundPacket, error) {
+	if len(responsible) > 30 {
+		responsible = responsible[:27] + "..."
+	}
+	if len(reason) > 128 {
+		reason = reason[:125] + "..."
+	}
+	message := responsible
+	if reason != "" {
+		message += " (" + reason + ")"
+	}
+	w := &Writer{}
+	w.Uint32Capped(19, 5) // CPlayerDisconnectedPacket::KICK
+	if message != "" {
+		if err := w.String(message); err != nil {
+			return OutboundPacket{}, err
+		}
+	}
+	return OutboundPacket{ID: PacketServerDisconnected, Payload: w.Bytes(), Priority: PriorityHigh, Reliability: ReliableOrdered}, nil
 }

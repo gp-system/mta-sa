@@ -1,9 +1,9 @@
 package player
 
 import (
-	"github.com/gp-system/mta-sa/internal/engine"
 	"time"
 
+	"github.com/gp-system/mta-sa/internal/engine"
 	"github.com/gp-system/mta-sa/protocol"
 	"github.com/gp-system/mta-sa/server"
 	"github.com/gp-system/mta-sa/transport"
@@ -104,4 +104,10 @@ func Spawn(ctx server.Context, id transport.ClientID, opts SpawnOptions) error {
 // Public lists joined players globally, without private or spatial fields.
 func Public(ctx server.Context) []server.PublicPlayer {
 	return engine.MustFromContext(ctx).PublicPlayers()
+}
+
+// Kick removes a player. Pass no arguments, a reason, or a responsible name and reason.
+// The default responsible name is Console.
+func Kick(ctx server.Context, id transport.ClientID, args ...string) error {
+	return engine.MustFromContext(ctx).KickPlayer(ctx, id, args...)
 }

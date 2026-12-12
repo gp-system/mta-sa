@@ -112,7 +112,9 @@ func (s *Engine) reconcileStreams() error {
 	defer s.streamMu.Unlock()
 	return s.reconcileStreamsLocked()
 }
-func (s *Engine) reconcileStreamsLocked() (result error) {
+func (s *Engine) reconcileStreamsLocked() error { return s.reconcileRemovalLocked(0) }
+
+func (s *Engine) reconcileRemovalLocked(kicked protocol.ElementID) (result error) {
 	defer func() { s.streamRetry = result != nil }()
 	s.mu.RLock()
 	players := s.joinedPlayersLocked(nil)
@@ -165,7 +167,7 @@ func (s *Engine) reconcileStreamsLocked() (result error) {
 	}
 	jobs := make(map[GroupID][]streamJob)
 	for _, viewer := range players {
-		jobs[viewer.GroupID] = append(jobs[viewer.GroupID], streamJob{viewer, previous[viewer.ID], desired[viewer.ID]})
+		jobs[viewer.GroupID] = append(jobs[viewer.GroupID], streamJob{viewer, previous[viewer.ID], desired[viewer.ID], kicked})
 	}
 	batches, stats := streamBatch(s.config.Streaming, jobs, planStreamJob)
 	s.recordStreamBatch(stats)
@@ -305,6 +307,7 @@ func (s *Engine) SendClientEvent(recipients []transport.ClientID, name string, a
 type streamJob struct {
 	viewer    Player
 	old, want map[protocol.ElementID]streamEntity
+	kicked    protocol.ElementID
 }
 type streamOperation struct {
 	viewer Player
@@ -349,7 +352,7 @@ func planStreamJob(job streamJob) []streamOperation {
 	for _, id := range remove {
 		op := streamOperation{viewer: job.viewer, id: id, entity: old[id], remove: true}
 		if op.entity.Kind == ElementPlayer {
-			op.packet, op.err = protocol.EncodePlayerRemove(id)
+			op.packet, op.err = protocol.EncodePlayerQuit(id, id == job.kicked)
 		} else {
 			op.packet, op.err = protocol.EncodeEntityRemove([]protocol.ElementID{id})
 		}
