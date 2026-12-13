@@ -111,3 +111,7 @@ func Public(ctx server.Context) []server.PublicPlayer {
 func Kick(ctx server.Context, id transport.ClientID, args ...string) error {
 	return engine.MustFromContext(ctx).KickPlayer(ctx, id, args...)
 }
+
+func ScriptDebugLevel(ctx server.Context, id transport.ClientID) (int, bool) {
+	return engine.MustFromContext(ctx).GetPlayerScriptDebugLevel(id)
+}

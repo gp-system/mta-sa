@@ -114,17 +114,6 @@ func (s *Engine) SetPlayerMuted(id transport.ClientID, muted bool) error {
 	return nil
 }
 
-func (s *Engine) SetPlayerScriptDebugLevel(id transport.ClientID, level int) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	player := s.players[id]
-	if player == nil {
-		return unknownPlayer(id)
-	}
-	player.ScriptDebugLevel = level
-	return nil
-}
-
 func (s *Engine) SetPlayerTeam(id transport.ClientID, team protocol.ElementID) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

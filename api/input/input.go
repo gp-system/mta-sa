@@ -43,3 +43,25 @@ func ToggleAllControls(ctx server.Context, player transport.ClientID, enabled bo
 func IsControlEnabled(ctx server.Context, player transport.ClientID, control string) bool {
 	return engine.MustFromContext(ctx).Input().IsControlEnabled(player, control)
 }
+
+// AddDebugScriptCommand registers the opt-in debugscript command. A nil
+// authorization callback denies every request.
+func AddDebugScriptCommand(ctx server.Context, allow func(*CommandEvent) bool) HandlerToken {
+	return AddCommandHandler(ctx, "debugscript", func(e *CommandEvent) {
+		e.Handle()
+		if allow == nil || !allow(e) {
+			return
+		}
+		arg := e.Command.Arguments
+		ctx := e.Context
+		if len(arg) != 1 || arg[0] < '0' || arg[0] > '4' {
+			_ = engine.MustFromContext(ctx).OutputConsole(e.Player.ID, "debugscript: Syntax is 'debugscript <mode: 0-4>'")
+			return
+		}
+		if err := engine.MustFromContext(ctx).SetPlayerDebugMode(e.Player.ID, int(arg[0]-'0')); err != nil {
+			_ = engine.MustFromContext(ctx).OutputConsole(e.Player.ID, "debugscript: Could not change mode")
+			return
+		}
+		_ = engine.MustFromContext(ctx).OutputConsole(e.Player.ID, "debugscript: Mode "+arg+" enabled")
+	})
+}

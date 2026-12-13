@@ -117,6 +117,7 @@ const (
 	PacketDiscordJoin
 	PacketPlayerResourceStart
 	PacketPlayerWorldSpecialProperty
+	PacketDebugEvent // mta-newgen extension
 	PacketCount
 )
 
@@ -158,6 +159,8 @@ func (id PacketID) String() string {
 		return "RETURN_SYNC"
 	case PacketCommand:
 		return "COMMAND"
+	case PacketDebugEvent:
+		return "DEBUG_EVENT"
 	case PacketChatEcho:
 		return "CHAT_ECHO"
 	case PacketEntityAdd:

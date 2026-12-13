@@ -184,6 +184,7 @@ type connectionResourceStarts struct {
 }
 
 type Engine struct {
+	debug                     debugState
 	hot                       HotRestartConfig
 	remote                    *remoteBackend
 	config                    ServerConfig
@@ -366,11 +367,13 @@ func (s *Engine) runCore(ctx context.Context) error {
 	}()
 	respawnTicker := time.NewTicker(time.Second)
 	defer respawnTicker.Stop()
+	defer s.flushDebug(time.Time{})
 	for {
 		select {
 		case <-ctx.Done():
 			return nil
 		case now := <-respawnTicker.C:
+			s.flushDebug(now)
 			s.pulsePickups(scope, now)
 			s.streamMu.Lock()
 			if s.streamRetry {

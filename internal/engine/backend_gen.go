@@ -67,6 +67,7 @@ type gameplayBackend interface {
 	GetPlayerCount() int
 	GetPlayerIP(id transport.ClientID) (string, bool)
 	GetPlayerIdleTime(id transport.ClientID) (time.Duration, bool)
+	GetPlayerScriptDebugLevel(id transport.ClientID) (int, bool)
 	GetPlayerVersion(id transport.ClientID) (string, bool)
 	GetRandomPlayer() (Player, bool)
 	GetVehicleModel(id protocol.ElementID) (uint16, bool)
@@ -93,6 +94,7 @@ type gameplayBackend interface {
 	KillPed(element protocol.ElementID) error
 	MoveElements(ids []protocol.ElementID, g GroupID) error
 	OutputConsole(player transport.ClientID, message string) error
+	OutputDebugString(message string, opts DebugOptions) error
 	Players() []Player
 	Profiles() []protocol.Profile
 	PublicPlayers() []PublicPlayer
@@ -140,6 +142,7 @@ type gameplayBackend interface {
 	SetPickupType(id protocol.ElementID, t PickupType, amount float32, weapon byte, ammo uint16) error
 	SetPlayerAnnounceValue(id transport.ClientID, key, value string) error
 	SetPlayerBlurLevel(id transport.ClientID, level byte) error
+	SetPlayerDebugMode(id transport.ClientID, mode int) error
 	SetPlayerHudComponentVisible(id transport.ClientID, component string, visible bool) error
 	SetPlayerMuted(id transport.ClientID, muted bool) error
 	SetPlayerName(id transport.ClientID, name string) error
@@ -506,6 +509,12 @@ func (remote *remoteBackend) GetPlayerIdleTime(id transport.ClientID) (time.Dura
 	remote.call("GetPlayerIdleTime", []any{id}, []any{&out0, &out1})
 	return out0, out1
 }
+func (remote *remoteBackend) GetPlayerScriptDebugLevel(id transport.ClientID) (int, bool) {
+	var out0 int
+	var out1 bool
+	remote.call("GetPlayerScriptDebugLevel", []any{id}, []any{&out0, &out1})
+	return out0, out1
+}
 func (remote *remoteBackend) GetPlayerVersion(id transport.ClientID) (string, bool) {
 	var out0 string
 	var out1 bool
@@ -637,6 +646,12 @@ func (remote *remoteBackend) MoveElements(ids []protocol.ElementID, g GroupID) e
 func (remote *remoteBackend) OutputConsole(player transport.ClientID, message string) error {
 	var out0 error
 	callErr := remote.call("OutputConsole", []any{player, message}, []any{})
+	out0 = callErr
+	return out0
+}
+func (remote *remoteBackend) OutputDebugString(message string, opts DebugOptions) error {
+	var out0 error
+	callErr := remote.call("OutputDebugString", []any{message, opts}, []any{})
 	out0 = callErr
 	return out0
 }
@@ -917,6 +932,12 @@ func (remote *remoteBackend) SetPlayerAnnounceValue(id transport.ClientID, key, 
 func (remote *remoteBackend) SetPlayerBlurLevel(id transport.ClientID, level byte) error {
 	var out0 error
 	callErr := remote.call("SetPlayerBlurLevel", []any{id, level}, []any{})
+	out0 = callErr
+	return out0
+}
+func (remote *remoteBackend) SetPlayerDebugMode(id transport.ClientID, mode int) error {
+	var out0 error
+	callErr := remote.call("SetPlayerDebugMode", []any{id, mode}, []any{})
 	out0 = callErr
 	return out0
 }

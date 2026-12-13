@@ -278,7 +278,7 @@ function	Output functions	outputServerLog	missing
 function	Output functions	clearChatBox	missing
 function	Output functions	outputChatBox	existing
 function	Output functions	outputConsole	existing
-function	Output functions	outputDebugString	missing
+function	Output functions	outputDebugString	existing
 function	Output functions	showChat	missing
 function	Ped functions	getPedGravity	existing
 function	Ped functions	reloadPedWeapon	missing
@@ -361,7 +361,7 @@ function	Player functions	getPlayerBlurLevel	missing
 function	Player functions	setPlayerBlurLevel	existing
 function	Player functions	getPlayerSerial	missing
 function	Player functions	forcePlayerMap	missing
-function	Player functions	getPlayerScriptDebugLevel	missing
+function	Player functions	getPlayerScriptDebugLevel	existing
 function	Player functions	getPlayerFromName	missing
 function	Player functions	getPlayerMoney	missing
 function	Player functions	getPlayerName	missing
