@@ -220,3 +220,13 @@ type StreamConfig = engine.StreamConfig
 type StreamStats = engine.StreamStats
 
 var WithStreaming = engine.WithStreaming
+
+// HotRestartConfig enables hot restarts for development only.
+// Game state and events may be lost during restarts.
+// An active worker receives OnServerStop on graceful gateway shutdown.
+// Restarting the worker calls OnServerSuspend instead.
+type HotRestartConfig = engine.HotRestartConfig
+type HotRestartHandler = engine.HotRestartHandler
+type Gateway = engine.Gateway
+
+var WithHotRestart = engine.WithHotRestart

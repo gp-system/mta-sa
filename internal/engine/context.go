@@ -85,10 +85,13 @@ func FromContext(ctx Context) (*Engine, error) {
 	return ctx.engine, nil
 }
 
-func MustFromContext(ctx Context) *Engine {
+func MustFromContext(ctx Context) gameplayBackend {
 	engine, err := FromContext(ctx)
 	if err != nil {
 		panic(err)
+	}
+	if engine.remote != nil {
+		return engine.remote
 	}
 	return engine
 }

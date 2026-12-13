@@ -184,6 +184,8 @@ type connectionResourceStarts struct {
 }
 
 type Engine struct {
+	hot                       HotRestartConfig
+	remote                    *remoteBackend
 	config                    ServerConfig
 	driver                    transport.Driver
 	resources                 *resource.Catalog

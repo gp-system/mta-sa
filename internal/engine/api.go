@@ -49,6 +49,7 @@ const (
 
 type Option func(*construction) error
 type construction struct {
+	hot         HotRestartConfig
 	config      ServerConfig
 	native      mtanet.Config
 	driver      transport.Driver
@@ -114,6 +115,7 @@ func New(options ...Option) (*Engine, error) {
 	if err != nil {
 		return nil, err
 	}
+	core.hot = c.hot
 	core.handlers, core.httpServer, core.httpBind, core.httpEnabled, core.resourceDir = handlers, c.httpServer, c.httpBind, c.httpEnabled, c.resourceDir
 	return core, nil
 }
@@ -479,6 +481,16 @@ func (s *Engine) Run() error {
 		close(done)
 		s.lifecycleMu.Unlock()
 	}()
+	if s.hot.Enabled {
+		s.logger.Warn("Hot restart is enabled. For development use only. Game state and events may be lost during restarts.")
+		err := s.runWorker(ctx)
+		cancel()
+		s.dispatcher.close()
+		s.lifecycleMu.Lock()
+		s.shutdownErr = err
+		s.lifecycleMu.Unlock()
+		return err
+	}
 	type result struct {
 		name string
 		err  error
