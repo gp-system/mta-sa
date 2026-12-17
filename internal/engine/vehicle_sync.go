@@ -21,7 +21,7 @@ type vehicleAction struct {
 	Seat    byte
 }
 
-func (s *Engine) handleVehicleInOut(player *Player, payload []byte) error {
+func (s *Engine) handleVehicleInOut(ctx Context, player *Player, payload []byte) error {
 	message, err := protocol.DecodeVehicleInOut(payload)
 	if err != nil {
 		return err
@@ -39,7 +39,7 @@ func (s *Engine) handleVehicleInOut(player *Player, payload []byte) error {
 		}
 		return nil
 	}
-	reply, targets, err := s.applyVehicleInOutLocked(player, message)
+	reply, targets, err := s.applyVehicleInOutLocked(ctx, player, message)
 	s.mu.Unlock()
 	if err != nil {
 		return err
@@ -50,7 +50,7 @@ func (s *Engine) handleVehicleInOut(player *Player, payload []byte) error {
 	return s.broadcastVehicleInOut(targets, reply)
 }
 
-func (s *Engine) applyVehicleInOutLocked(player *Player, message protocol.VehicleInOut) (protocol.VehicleInOutReply, []Player, error) {
+func (s *Engine) applyVehicleInOutLocked(ctx Context, player *Player, message protocol.VehicleInOut) (protocol.VehicleInOutReply, []Player, error) {
 	vehicle, exists := s.vehicles[message.VehicleID]
 	if !exists || !s.spatialVisibleLocked(message.VehicleID, player) || !s.knownLocked(player.ID, message.VehicleID) {
 		reply, _ := s.vehicleAttemptFailedLocked(player, message, protocol.VehicleAttemptFailInvalid)
@@ -68,8 +68,13 @@ func (s *Engine) applyVehicleInOutLocked(player *Player, message protocol.Vehicl
 	case protocol.VehicleNotifyInAbort:
 		return s.applyVehicleAbortLocked(player, message, protocol.VehicleNotifyInAbortReturn)
 	case protocol.VehicleRequestOut:
-		return s.applyVehicleRequestOutLocked(player, message)
+		return s.applyVehicleRequestOutLocked(ctx, player, message)
 	case protocol.VehicleNotifyOut:
+		// Only a confirmed request may complete a voluntary exit.
+		if s.vehicleActions[player.ID] != (vehicleAction{Kind: vehicleActionExiting, Vehicle: message.VehicleID, Seat: player.OccupiedSeat}) {
+			reply, _ := s.vehicleAttemptFailedLocked(player, message, protocol.VehicleAttemptFailInvalid)
+			return reply, nil, nil
+		}
 		return s.applyVehicleNotifyOutLocked(player, message, protocol.VehicleNotifyOutReturn)
 	case protocol.VehicleNotifyOutAbort:
 		return s.applyVehicleAbortLocked(player, message, protocol.VehicleNotifyOutAbortReturn)
@@ -127,9 +132,36 @@ func (s *Engine) applyVehicleNotifyInLocked(player *Player, message protocol.Veh
 	return reply, s.visibleJoinedPlayersLocked(message.VehicleID, 0), nil
 }
 
-func (s *Engine) applyVehicleRequestOutLocked(player *Player, message protocol.VehicleInOut) (protocol.VehicleInOutReply, []Player, error) {
+func (s *Engine) applyVehicleRequestOutLocked(ctx Context, player *Player, message protocol.VehicleInOut) (protocol.VehicleInOutReply, []Player, error) {
 	if player.OccupiedVehicle != message.VehicleID || !validElementRef(player.OccupiedVehicle) {
 		reply, _ := s.vehicleAttemptFailedLocked(player, message, protocol.VehicleAttemptFailInvalid)
+		return reply, nil, nil
+	}
+	seat := player.OccupiedSeat
+	message.Seat = seat
+	group := s.elementGroups[message.VehicleID]
+	event := &CustomEvent{
+		Name: "onVehicleStartExit", Source: message.VehicleID, Group: &group,
+		Arguments: []any{player.ElementID, int(seat), nil, int(message.Door)},
+	}
+	// Gameplay callbacks can call engine APIs, including removing the occupant.
+	s.mu.Unlock()
+	s.events.Trigger(ctx, event)
+	s.mu.Lock()
+	if s.players[player.ID] != player {
+		return protocol.VehicleInOutReply{}, nil, errors.New("vehicle exit: player disconnected")
+	}
+	vehicle, exists := s.vehicles[message.VehicleID]
+	if player.State != StateJoined || !player.Spawned || player.ElementID != message.PedID ||
+		player.OccupiedVehicle != message.VehicleID || player.OccupiedSeat != seat ||
+		!exists || !protocol.IsSupportedVehicleModel(vehicle.Model) ||
+		!s.spatialVisibleLocked(message.VehicleID, player) || !s.knownLocked(player.ID, message.VehicleID) {
+		reply, _ := s.vehicleAttemptFailedLocked(player, message, protocol.VehicleAttemptFailInvalid)
+		return reply, nil, nil
+	}
+	if event.Cancelled {
+		delete(s.vehicleActions, player.ID)
+		reply, _ := s.vehicleAttemptFailedLocked(player, message, protocol.VehicleAttemptFailScript)
 		return reply, nil, nil
 	}
 	s.vehicleActions[player.ID] = vehicleAction{Kind: vehicleActionExiting, Vehicle: message.VehicleID, Seat: player.OccupiedSeat}

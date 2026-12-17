@@ -867,5 +867,5 @@ event	Vehicle events	onVehicleExit	missing
 event	Vehicle events	onVehicleExplode	missing
 event	Vehicle events	onVehicleRespawn	missing
 event	Vehicle events	onVehicleStartEnter	missing
-event	Vehicle events	onVehicleStartExit	missing
+event	Vehicle events	onVehicleStartExit	existing
 event	Weapon events	onWeaponFire	missing

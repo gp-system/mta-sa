@@ -523,7 +523,7 @@ func (s *Engine) handle(ctx Context, event transport.Event) (bool, error) {
 	case protocol.PacketPlayerVehiclePureSync:
 		return true, s.handlePlayerVehiclePureSyncContext(ctx, player, event.Payload)
 	case protocol.PacketVehicleInOut:
-		return true, s.handleVehicleInOut(player, event.Payload)
+		return true, s.handleVehicleInOut(ctx, player, event.Payload)
 	case protocol.PacketVehicleDamageSync:
 		return true, s.handleVehicleDamageSync(player, event.Payload)
 	case protocol.PacketPlayerWasted:
