@@ -230,3 +230,12 @@ type HotRestartHandler = engine.HotRestartHandler
 type Gateway = engine.Gateway
 
 var WithHotRestart = engine.WithHotRestart
+
+type VehicleStartExitEvent = engine.VehicleStartExitEvent
+
+type EventProcessingConfig = engine.EventProcessingConfig
+
+var WithEventProcessing = engine.WithEventProcessing
+var ErrServerNotRunning = engine.ErrServerNotRunning
+
+func (s *Server) Context() (Context, error) { return s.engine.Context() }

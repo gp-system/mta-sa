@@ -253,7 +253,13 @@ func (g *Gateway) OnPickupLeave(e *PickupEvent)      { g.forward("OnPickupLeave"
 func (g *Gateway) OnPickupUse(e *PickupEvent)        { g.forward("OnPickupUse", []any{e}, []any{e}) }
 func (g *Gateway) OnPickupSpawn(e *PickupEvent)      { g.forward("OnPickupSpawn", []any{e}, []any{e}) }
 
+func (g *Gateway) OnVehicleStartExit(e *VehicleStartExitEvent) {
+	g.forward("OnVehicleStartExit", []any{e}, []any{e})
+}
+
 type callbacks interface {
+	PlayerWeaponFireHandler
+	VehicleStartExitHandler
 	Handler
 	PlayerChatHandler
 	ChatMessageHandler
@@ -279,11 +285,16 @@ func (s *Engine) runWorker(parent context.Context) error {
 
 func (s *Engine) runWorkerSession(parent context.Context, l *link) error {
 	defer l.Close()
-	s.remote = &remoteBackend{s, l}
+	s.remote.Store(&remoteBackend{s, l})
 	scope, cancel := context.WithCancel(context.WithoutCancel(parent))
 	defer cancel()
 	ctx := s.newContext(scope)
 	var members sync.Map
+	// Reject overlapping periodic snapshots without holding a lock across
+	// application code or nested gateway calls. A paused final save is quiescent.
+	var checkpoint sync.Mutex
+	var running int
+	var generation uint64
 	worker := workerCallbacks{s.handlers}
 	stop := make(chan struct{})
 	requestStop := sync.OnceFunc(func() { close(stop) })
@@ -301,6 +312,11 @@ func (s *Engine) runWorkerSession(parent context.Context, l *link) error {
 		if name == "OnServerStop" || name == "OnServerStart" {
 			return nil, errors.New("reserved callback")
 		}
+		checkpoint.Lock()
+		running++
+		generation++
+		checkpoint.Unlock()
+		defer func() { checkpoint.Lock(); running--; checkpoint.Unlock() }()
 		if (name == "OnPlayerJoin" || name == "OnPlayerDisconnect") && len(data) > 0 {
 			var p Player
 			if err := json.Unmarshal(data[0], &p); err != nil {
@@ -348,6 +364,12 @@ func (s *Engine) runWorkerSession(parent context.Context, l *link) error {
 		return err
 	}
 	save := func() error {
+		checkpoint.Lock()
+		before, busy := generation, running > 0
+		checkpoint.Unlock()
+		if busy {
+			return nil
+		}
 		snap := snapshot{Members: make(map[uint64]bool)}
 		members.Range(func(k, v any) bool { snap.Members[k.(uint64)] = true; return true })
 		for _, h := range hooks {
@@ -356,6 +378,12 @@ func (s *Engine) runWorkerSession(parent context.Context, l *link) error {
 				return e
 			}
 			snap.States = append(snap.States, b)
+		}
+		checkpoint.Lock()
+		changed := generation != before
+		checkpoint.Unlock()
+		if changed {
+			return nil
 		}
 		return l.call("save", []any{snap}, nil)
 	}

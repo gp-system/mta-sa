@@ -7,9 +7,8 @@ import (
 	"time"
 )
 
-// StreamConfig limits concurrent encoding and each group's pending jobs. Full
-// queues apply backpressure; lifecycle work is never dropped. Movement is also
-// retained in this first implementation (no lossy coalescing).
+// StreamConfig limits sync processing and stream planning. Each pool applies
+// backpressure independently when its queue fills.
 type StreamConfig struct {
 	Workers       int
 	QueueCapacity int
@@ -37,54 +36,55 @@ func (s *Engine) StreamingStats() StreamStats {
 	return s.streamStats
 }
 
-// streamBatch uses one bounded queue per group and a shared worker pool. A
-// group is claimed by exactly one worker per batch. Batches are serialized by
-// streamMu, including output, so no obsolete batch can overtake a transition.
-// Workers exist only while a batch is running; no background goroutines remain
-// after a failed start, a pre-Run facade call, or shutdown.
-func streamBatch[T any, R any](config StreamConfig, groups map[GroupID][]T, run func(T) R) (map[GroupID][]R, StreamStats) {
-	if config.Workers == 0 {
-		config.Workers = min(4, runtime.GOMAXPROCS(0))
+// Encoder workers live only during Run. Facade calls outside Run work inline.
+func (s *Engine) startEncoders() func() {
+	c := s.config.Streaming
+	if c.Workers == 0 {
+		c.Workers = min(4, runtime.GOMAXPROCS(0))
 	}
-	if config.QueueCapacity == 0 {
-		config.QueueCapacity = 8
+	if c.QueueCapacity == 0 {
+		c.QueueCapacity = 256
 	}
+	q := make(chan func(), c.QueueCapacity)
+	var wg sync.WaitGroup
+	for range c.Workers {
+		wg.Go(func() {
+			for f := range q {
+				f()
+			}
+		})
+	}
+	s.streamMu.Lock()
+	s.encoders = q
+	s.streamMu.Unlock()
+	return func() { s.streamMu.Lock(); s.encoders = nil; close(q); s.streamMu.Unlock(); wg.Wait() }
+}
+func streamBatch[T any, R any](queue chan func(), groups map[GroupID][]T, run func(T) R) (map[GroupID][]R, StreamStats) {
 	start := time.Now()
 	stats := StreamStats{Groups: uint64(len(groups))}
 	result := make(map[GroupID][]R, len(groups))
 	var mu sync.Mutex
-	ready := make(chan GroupID)
 	var wg sync.WaitGroup
-	for n := 0; n < min(config.Workers, len(groups)); n++ {
-		wg.Go(func() {
-			for group := range ready {
-				// This group is owned by this worker. QueueCapacity bounds admission;
-				// producers fill the next chunk only after the previous one is consumed.
-				jobs := groups[group]
-				out := make([]R, 0, len(jobs))
-				queue := make(chan T, config.QueueCapacity)
-				for len(jobs) > 0 {
-					n := min(len(jobs), cap(queue))
-					for _, job := range jobs[:n] {
-						queue <- job
-					}
-					jobs = jobs[n:]
-					for i := 0; i < n; i++ {
-						out = append(out, run(<-queue))
-					}
-				}
-				mu.Lock()
-				result[group] = out
-				mu.Unlock()
-			}
-		})
-	}
 	for group, jobs := range groups {
 		stats.Jobs += uint64(len(jobs))
-		stats.QueueHighWater = max(stats.QueueHighWater, min(config.QueueCapacity, len(jobs)))
-		ready <- group
+		wg.Add(1)
+		work := func() {
+			defer wg.Done()
+			out := make([]R, len(jobs))
+			for i, job := range jobs {
+				out[i] = run(job)
+			}
+			mu.Lock()
+			result[group] = out
+			mu.Unlock()
+		}
+		if queue == nil || len(groups) == 1 {
+			work()
+		} else {
+			queue <- work
+			stats.QueueHighWater = max(stats.QueueHighWater, len(queue))
+		}
 	}
-	close(ready)
 	wg.Wait()
 	stats.Processing = time.Since(start)
 	return result, stats

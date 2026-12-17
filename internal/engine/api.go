@@ -471,6 +471,7 @@ func (s *Engine) Run() error {
 	ctx, cancel := context.WithCancel(context.Background())
 	s.lifecycle = lifecycleRunning
 	s.runCancel = cancel
+	s.runParent = ctx
 	s.runDone = make(chan struct{})
 	done := s.runDone
 	s.lifecycleMu.Unlock()

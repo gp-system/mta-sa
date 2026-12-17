@@ -13,6 +13,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gp-system/mta-sa/protocol"
@@ -106,16 +107,17 @@ type Player struct {
 }
 
 type ServerConfig struct {
-	Streaming      StreamConfig
-	Name           string
-	BindIP         string
-	GamePort       uint16
-	MaxPlayers     uint32
-	WelcomeMessage string
-	Password       string
-	Protocol       ProtocolConfig
-	HTTP           HTTPConfig
-	Voice          VoiceConfig
+	Streaming       StreamConfig
+	EventProcessing EventProcessingConfig
+	Name            string
+	BindIP          string
+	GamePort        uint16
+	MaxPlayers      uint32
+	WelcomeMessage  string
+	Password        string
+	Protocol        ProtocolConfig
+	HTTP            HTTPConfig
+	Voice           VoiceConfig
 	// BootstrapResources is the exact ordered resource set started during the
 	// initial-data handshake. An empty slice starts no resources.
 	BootstrapResources []string
@@ -186,7 +188,7 @@ type connectionResourceStarts struct {
 type Engine struct {
 	debug                     debugState
 	hot                       HotRestartConfig
-	remote                    *remoteBackend
+	remote                    atomic.Pointer[remoteBackend]
 	config                    ServerConfig
 	driver                    transport.Driver
 	resources                 *resource.Catalog
@@ -196,6 +198,8 @@ type Engine struct {
 	handshakeBitStreamVersion uint16
 
 	streamMu           sync.Mutex
+	pickupLanes        sync.Map
+	encoders           chan func()
 	streamRetry        bool
 	streamStats        StreamStats
 	groups             map[GroupID]Group
@@ -232,6 +236,7 @@ type Engine struct {
 
 	lifecycleMu            sync.Mutex
 	lifecycle              lifecycleState
+	runParent              context.Context
 	runCancel              context.CancelFunc
 	runDone                chan struct{}
 	shutdownErr            error
@@ -250,6 +255,10 @@ type Engine struct {
 // newServer builds the protocol core after the public configuration and
 // dependency options have been resolved.
 func newServer(config ServerConfig, driver transport.Driver, resources *resource.Catalog, handler Handler, logger *slog.Logger) (*Engine, error) {
+	if c := config.EventProcessing; c.Workers < 0 || c.Workers > 4096 || c.QueueCapacity < 0 || c.QueueCapacity > 1048576 {
+		return nil, errors.New("invalid event processing limits")
+	}
+	config.processingDefaults()
 	if config.Streaming.Workers < 0 || config.Streaming.Workers > 256 || config.Streaming.QueueCapacity < 0 || config.Streaming.QueueCapacity > 4096 {
 		return nil, errors.New("server: invalid stream worker or queue limit")
 	}
@@ -365,33 +374,50 @@ func (s *Engine) runCore(ctx context.Context) error {
 		_ = s.driver.Stop()
 		s.dispatcher.close()
 	}()
-	respawnTicker := time.NewTicker(time.Second)
-	defer respawnTicker.Stop()
+	stopEncoding := s.startEncoders()
+	defer stopEncoding()
+	game, network := s.pools()
 	defer s.flushDebug(time.Time{})
+	defer game.stop()
+	defer network.stop()
+	stop := make(chan struct{})
+	var timers sync.WaitGroup
+	defer func() { close(stop); timers.Wait() }()
+	periodic := func(fn func(time.Time)) {
+		timers.Go(func() {
+			ticker := time.NewTicker(time.Second)
+			defer ticker.Stop()
+			for {
+				select {
+				case <-stop:
+					return
+				case now := <-ticker.C:
+					fn(now)
+				}
+			}
+		})
+	}
+	periodic(s.flushDebug)
+	periodic(func(now time.Time) { s.pulsePickups(scope, now) })
+	periodic(func(time.Time) {
+		s.streamMu.Lock()
+		if s.streamRetry {
+			if err := s.reconcileStreamsLocked(); err != nil {
+				s.logger.Warn("stream retry failed", "error", err)
+			}
+		}
+		s.streamMu.Unlock()
+	})
 	for {
 		select {
 		case <-ctx.Done():
 			return nil
-		case now := <-respawnTicker.C:
-			s.flushDebug(now)
-			s.pulsePickups(scope, now)
-			s.streamMu.Lock()
-			if s.streamRetry {
-				if err := s.reconcileStreamsLocked(); err != nil {
-					s.logger.Warn("stream retry failed", "error", err)
-				}
-			}
-			s.streamMu.Unlock()
 		case event, ok := <-s.driver.Events():
 			if !ok {
 				return errors.New("server: transport event stream closed")
 			}
 			s.publishInbound(event, PacketInboundReceived, false, nil)
-			handled, err := s.handle(scope, event)
-			s.publishInbound(event, PacketInboundProcessed, handled, err)
-			if err != nil {
-				s.logger.Warn("MTA packet rejected", "client", uint64(event.ClientID), "packet", event.PacketID.String(), "error", err)
-			}
+			s.dispatch(scope, event, game, network)
 		}
 	}
 }
@@ -516,6 +542,17 @@ func (s *Engine) handle(ctx Context, event transport.Event) (bool, error) {
 		return s.handleRPC(ctx, player, event)
 	case protocol.PacketPlayerResourceStart:
 		return true, s.handleResourceAck(ctx, player, event.Payload)
+	case protocol.PacketPlayerBulletSync, protocol.PacketPedTask:
+		s.mu.RLock()
+		snapshot := clonePlayer(*player)
+		s.mu.RUnlock()
+		b, err := s.combat(snapshot, event, !ctx.relayed)
+		if err == nil && event.PacketID == protocol.PacketPlayerBulletSync {
+			if h, ok := s.handler.(PlayerWeaponFireHandler); ok {
+				h.OnPlayerWeaponFire(ctx, snapshot, b)
+			}
+		}
+		return true, err
 	case protocol.PacketPlayerKeySync:
 		return true, s.handlePlayerKeySync(ctx, player, event.Payload)
 	case protocol.PacketPlayerPureSync:
@@ -677,32 +714,13 @@ func (s *Engine) handlePlayerPureSyncContext(ctx Context, player *Player, payloa
 	s.mu.Lock()
 	// Recheck under the write lock in case game logic respawned the player while
 	// this packet was being decoded.
-	if s.players[player.ID] != player || player.State != StateJoined || !player.Spawned || validElementRef(player.OccupiedVehicle) || player.SyncTimeContext != sync.TimeContext {
+	if (ctx.source != nil && !sameSource(player, *ctx.source)) || s.players[player.ID] != player || player.State != StateJoined || !player.Spawned || validElementRef(player.OccupiedVehicle) || player.SyncTimeContext != sync.TimeContext {
 		s.mu.Unlock()
 		return nil
 	}
 	previous := clonePlayer(*player)
 	player.keysAwaitingPureSync = false
-	if sync.Flags&(1<<5) != 0 {
-		if s.spatialVisibleLocked(sync.Contact, player) && s.knownLocked(player.ID, sync.Contact) {
-			if v, ok := s.vehicles[sync.Contact]; ok {
-				sync.Position.X += v.Position.X
-				sync.Position.Y += v.Position.Y
-				sync.Position.Z += v.Position.Z
-			} else {
-				sync.Position = player.Position
-			}
-		} else {
-			sync.Position = player.Position
-		}
-		// Relay absolute coordinates, avoiding a cross-group contact reference.
-		sync.Flags &^= 1 << 5
-		sync.Contact = protocol.InvalidElementID
-	}
-	if sync.WeaponSlot > 0 && player.Weapons[sync.WeaponSlot].Type != sync.WeaponType {
-		sync.Flags &^= 1 << 9
-		sync.WeaponSlot = 0
-	}
+	s.normalizeMovementLocked(player, &sync)
 	player.Position = sync.Position
 	player.Rotation = sync.Rotation
 	player.Health = sync.Health
@@ -721,7 +739,10 @@ func (s *Engine) handlePlayerPureSyncContext(ctx Context, player *Player, payloa
 	s.dispatcher.publishSync(accepted)
 	s.handler.OnPlayerSync(ctx, accepted)
 	s.checkPickupContacts(ctx, clientID)
-	relayErr := s.replicateMovement(current, sync)
+	var relayErr error
+	if !ctx.relayed {
+		relayErr = s.replicateMovement(current, sync)
+	}
 
 	if !sendReturn {
 		return relayErr
@@ -1030,4 +1051,27 @@ func (s *Engine) disconnectPlayer(ctx Context, id transport.ClientID, expected *
 	s.input.cleanup(id)
 	s.handler.OnPlayerDisconnect(ctx, copy, cause)
 	return streamErr
+}
+
+func (s *Engine) normalizeMovementLocked(player *Player, sync *protocol.PlayerPureSync) {
+	if sync.Flags&(1<<5) != 0 {
+		if s.spatialVisibleLocked(sync.Contact, player) && s.knownLocked(player.ID, sync.Contact) {
+			if v, ok := s.vehicles[sync.Contact]; ok {
+				sync.Position.X += v.Position.X
+				sync.Position.Y += v.Position.Y
+				sync.Position.Z += v.Position.Z
+			} else {
+				sync.Position = player.Position
+			}
+		} else {
+			sync.Position = player.Position
+		}
+		// Relay absolute coordinates, avoiding a cross-group contact reference.
+		sync.Flags &^= 1 << 5
+		sync.Contact = protocol.InvalidElementID
+	}
+	if sync.WeaponSlot > 0 && player.Weapons[sync.WeaponSlot].Type != sync.WeaponType {
+		sync.Flags &^= 1 << 9
+		sync.WeaponSlot = 0
+	}
 }

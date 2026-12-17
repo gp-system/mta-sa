@@ -3,6 +3,7 @@ package engine
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"sort"
 	"sync"
 
@@ -58,6 +59,8 @@ func handlerKinds(h any) []string {
 		{"resource", implements[ResourceReadyHandler](h)}, {"command", implements[PlayerCommandHandler](h)},
 		{"player-chat", implements[PlayerChatHandler](h)}, {"chat-message", implements[ChatMessageHandler](h)},
 		{"packet", implements[UnhandledPacketHandler](h)}, {"disconnect", implements[PlayerDisconnectHandler](h)},
+		{"weapon-fire", implements[PlayerWeaponFireHandler](h)},
+		{"shutdown", implements[ShutdownHandler](h)}, {"vehicle-start-exit", implements[VehicleStartExitHandler](h)},
 		{"pickup", implements[PickupHandler](h)},
 	} {
 		if k.ok {
@@ -181,8 +184,8 @@ func (set *handlerSet) OnServerStart(ctx Context) error {
 	for _, item := range items {
 		if handler, ok := item.(ServerStartHandler); ok {
 			if err := handler.OnServerStart(ctx); err != nil {
-				for i := len(started) - 1; i >= 0; i-- {
-					if stop, ok := started[i].(ServerStopHandler); ok {
+				for _, s := range slices.Backward(started) {
+					if stop, ok := s.(ServerStopHandler); ok {
 						stop.OnServerStop(WithoutCancel(ctx))
 					}
 				}
@@ -197,12 +200,15 @@ func (set *handlerSet) OnServerStart(ctx Context) error {
 	return nil
 }
 func (set *handlerSet) OnServerStop(ctx Context) {
+	for _, h := range set.matching("shutdown", DefaultGroup) {
+		h.(ShutdownHandler).OnShutdown(ctx)
+	}
 	set.mu.Lock()
 	items := set.started
 	set.started = nil
 	set.mu.Unlock()
-	for i := len(items) - 1; i >= 0; i-- {
-		if h, ok := items[i].(ServerStopHandler); ok {
+	for _, item := range slices.Backward(items) {
+		if h, ok := item.(ServerStopHandler); ok {
 			h.OnServerStop(ctx)
 		}
 	}
@@ -300,4 +306,28 @@ func (set *handlerSet) OnPickupSpawn(e *PickupEvent) {
 	for _, h := range set.matching("pickup", e.Pickup.GroupID) {
 		h.(PickupHandler).OnPickupSpawn(e)
 	}
+}
+
+type ShutdownHandler interface{ OnShutdown(Context) }
+
+type VehicleStartExitEvent struct {
+	Context    Context
+	Vehicle    Vehicle
+	Player     Player
+	Seat, Door byte
+	Cancelled  bool
+}
+
+func (e *VehicleStartExitEvent) Cancel() { e.Cancelled = true }
+
+type VehicleStartExitHandler interface{ OnVehicleStartExit(*VehicleStartExitEvent) }
+
+func (set *handlerSet) OnVehicleStartExit(e *VehicleStartExitEvent) {
+	for _, h := range set.matching("vehicle-start-exit", e.Vehicle.GroupID) {
+		h.(VehicleStartExitHandler).OnVehicleStartExit(e)
+	}
+}
+
+func LogEventError(ctx Context, name string, err error) {
+	requireContext(ctx).logger.Error("event callback failed", "event", name, "error", err)
 }

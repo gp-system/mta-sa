@@ -12,8 +12,10 @@ var ErrInvalidContext = errors.New("server: invalid gameplay context")
 // context.Context while retaining the authoritative server instance.
 // Its zero value is invalid.
 type Context struct {
-	parent context.Context
-	engine *Engine
+	parent  context.Context
+	relayed bool
+	source  *Player
+	engine  *Engine
 }
 
 func (s *Engine) newContext(parent context.Context) Context {
@@ -90,8 +92,8 @@ func MustFromContext(ctx Context) gameplayBackend {
 	if err != nil {
 		panic(err)
 	}
-	if engine.remote != nil {
-		return engine.remote
+	if remote := engine.remote.Load(); remote != nil {
+		return remote
 	}
 	return engine
 }

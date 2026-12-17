@@ -109,7 +109,6 @@ func (d *dispatcher) subscribeSync(size int) *SyncSubscription {
 	return s
 }
 func (d *dispatcher) publishPacket(event PacketObservation) {
-	event.Payload = append([]byte(nil), event.Payload...)
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	for s := range d.packets {

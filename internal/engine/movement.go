@@ -5,6 +5,7 @@ import (
 	"github.com/gp-system/mta-sa/protocol"
 	"github.com/gp-system/mta-sa/transport"
 	"sort"
+	"time"
 )
 
 func (s *Engine) replicateMovement(source Player, sync protocol.PlayerPureSync) error {
@@ -12,7 +13,7 @@ func (s *Engine) replicateMovement(source Player, sync protocol.PlayerPureSync) 
 	defer s.streamMu.Unlock()
 	s.mu.RLock()
 	current := s.players[source.ID]
-	if current == nil || current.ConnectionID != source.ConnectionID || current.streamEpoch != source.streamEpoch || current.SyncTimeContext != source.SyncTimeContext {
+	if !sameSource(current, source) {
 		s.mu.RUnlock()
 		return nil
 	}
@@ -44,7 +45,7 @@ func (s *Engine) handlePlayerKeySync(ctx Context, p *Player, payload []byte) err
 	}
 	s.mu.Lock()
 	currentVehicle, stillInVehicle := s.vehicles[vehicleID]
-	if s.players[p.ID] != p || p.State != StateJoined || !p.Spawned || p.keysAwaitingPureSync || p.streamEpoch != epoch || p.SyncTimeContext != timeContext || p.OccupiedVehicle != vehicleID || p.OccupiedSeat != seat || inVehicle != stillInVehicle || (inVehicle && (currentVehicle.Model != vehicle.Model || currentVehicle.HasHydraulics != vehicle.HasHydraulics)) {
+	if (ctx.source != nil && !sameSource(p, *ctx.source)) || s.players[p.ID] != p || p.State != StateJoined || !p.Spawned || p.keysAwaitingPureSync || p.streamEpoch != epoch || p.SyncTimeContext != timeContext || p.OccupiedVehicle != vehicleID || p.OccupiedSeat != seat || inVehicle != stillInVehicle || (inVehicle && (currentVehicle.Model != vehicle.Model || currentVehicle.HasHydraulics != vehicle.HasHydraulics)) {
 		s.mu.Unlock()
 		return nil
 	}
@@ -94,6 +95,13 @@ func (s *Engine) handlePlayerKeySync(ctx Context, p *Player, payload []byte) err
 	accepted := cloneAcceptedSync(AcceptedSync{PreviousPlayer: previous, Player: copy, Keys: &sync, PreviousVehicle: previousVehicle, Vehicle: updatedVehicle})
 	s.dispatcher.publishSync(accepted)
 	s.handler.OnPlayerSync(ctx, accepted)
+	if ctx.relayed {
+		return nil
+	}
+	return s.replicateKeys(copy, sync, vehicle, inVehicle)
+}
+func (s *Engine) replicateKeys(copy Player, sync protocol.PlayerKeySync, vehicle Vehicle, inVehicle bool) error {
+	vehicleID, seat := copy.OccupiedVehicle, copy.OccupiedSeat
 	s.streamMu.Lock()
 	defer s.streamMu.Unlock()
 	s.mu.RLock()
@@ -128,7 +136,7 @@ func (s *Engine) replicateVehicleMovement(source Player, sync protocol.PlayerVeh
 	defer s.streamMu.Unlock()
 	s.mu.RLock()
 	p := s.players[source.ID]
-	if p == nil || p.ConnectionID != source.ConnectionID || p.streamEpoch != source.streamEpoch || p.OccupiedVehicle != source.OccupiedVehicle || p.SyncTimeContext != source.SyncTimeContext {
+	if !sameSource(p, source) {
 		s.mu.RUnlock()
 		return nil
 	}
@@ -162,21 +170,36 @@ func (s *Engine) sendVehicleSpatial(targets []Player, reply protocol.VehicleInOu
 	return s.sendPacketToPlayers(filtered, packet)
 }
 
-// encodeMovementTargets runs under streamMu. Workers only read immutable
-// snapshots and encode; the caller alone commits ordered transport output.
+// encodeMovementTargets runs under streamMu. The encoder must depend only
+// on profile, wire version and the common source snapshot. Keep round-robin
+// group order while sharing immutable packet bytes across recipients.
 func (s *Engine) encodeMovementTargets(targets []Player, source transport.ClientID, encode func(Player) (protocol.OutboundPacket, error)) error {
+	type encoding struct {
+		profile protocol.Profile
+		wire    uint16
+	}
 	type result struct {
-		target Player
 		packet protocol.OutboundPacket
 		err    error
 	}
-	jobs := make(map[GroupID][]Player)
-	for _, p := range targets {
+	cache := make(map[encoding]result)
+	batches := make(map[GroupID][]int)
+	start := time.Now()
+	stats := StreamStats{}
+	for i := range targets {
+		p := &targets[i]
 		if p.ID != source {
-			jobs[p.GroupID] = append(jobs[p.GroupID], p)
+			k := encoding{p.profile, p.WireVersion}
+			if _, ok := cache[k]; !ok {
+				packet, err := encode(*p)
+				cache[k] = result{packet, err}
+			}
+			batches[p.GroupID] = append(batches[p.GroupID], i)
+			stats.Jobs++
 		}
 	}
-	batches, stats := streamBatch(s.config.Streaming, jobs, func(p Player) result { packet, err := encode(p); return result{p, packet, err} })
+	stats.Groups = uint64(len(batches))
+	stats.Processing = time.Since(start)
 	s.recordStreamBatch(stats)
 	groups := make([]GroupID, 0, len(batches))
 	for g := range batches {
@@ -192,10 +215,11 @@ func (s *Engine) encodeMovementTargets(targets []Player, source transport.Client
 				continue
 			}
 			pending = true
-			r := q[0]
+			target := &targets[q[0]]
+			r := cache[encoding{target.profile, target.WireVersion}]
 			batches[g] = q[1:]
 			if r.err == nil {
-				r.err = s.send(r.target.ID, r.target.WireVersion, r.packet)
+				r.err = s.send(target.ID, target.WireVersion, r.packet)
 			}
 			if r.err != nil {
 				failures = append(failures, r.err)

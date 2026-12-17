@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"sync"
 	"time"
 
 	"github.com/gp-system/mta-sa/protocol"
@@ -369,6 +370,10 @@ func (s *Engine) checkPickupContacts(ctx Context, clientID transport.ClientID) {
 	copy := clonePlayer(*player)
 	s.mu.Unlock()
 	for _, tr := range events {
+		// Only automatic contact transitions join this lane. Direct API calls
+		// from callbacks revalidate the pickup under the world lock instead.
+		lane, _ := s.pickupLanes.LoadOrStore(tr.p.ID, new(sync.Mutex))
+		lane.(*sync.Mutex).Lock()
 		e := &PickupEvent{Context: s.newContext(ctx), Pickup: tr.p, Player: copy}
 		if h := s.pickupHandler(); h != nil {
 			if tr.hit {
@@ -380,6 +385,7 @@ func (s *Engine) checkPickupContacts(ctx Context, clientID transport.ClientID) {
 		if tr.hit && !e.Cancelled {
 			_ = s.usePickup(ctx, tr.p.ID, copy.ElementID)
 		}
+		lane.(*sync.Mutex).Unlock()
 	}
 }
 func (s *Engine) pulsePickups(ctx Context, now time.Time) {

@@ -77,21 +77,30 @@ func (s *Engine) spatialVisibleWithOwnerLocked(id protocol.ElementID, viewer, ow
 	return true
 }
 func (s *Engine) knownLocked(viewer transport.ClientID, id protocol.ElementID) bool {
+	return s.knownWithOwnerLocked(viewer, id, s.playerByElementLocked(id))
+}
+func (s *Engine) knownWithOwnerLocked(viewer transport.ClientID, id protocol.ElementID, owner *Player) bool {
 	if p := s.players[viewer]; p != nil && p.ElementID == id {
 		return true
 	}
 	known, ok := s.known[viewer][id]
-	if p := s.playerByElementLocked(id); ok && p != nil {
-		return known.Player.ConnectionID == p.ConnectionID && known.Player.streamEpoch == p.streamEpoch
+	if ok && owner != nil {
+		return known.Player.ConnectionID == owner.ConnectionID && known.Player.streamEpoch == owner.streamEpoch
 	}
 	return ok
 }
 func (s *Engine) spatialTargetsLocked(id protocol.ElementID, recipients []transport.ClientID, known bool) []Player {
 	var out []Player
-	seen := make(map[transport.ClientID]bool)
+	owner := s.playerByElementLocked(id)
+	var seen map[transport.ClientID]bool
+	if recipients != nil {
+		seen = make(map[transport.ClientID]bool)
+	}
 	add := func(p *Player) {
-		if p != nil && !seen[p.ID] && s.spatialVisibleLocked(id, p) && (!known || s.knownLocked(p.ID, id)) {
-			seen[p.ID] = true
+		if p != nil && !seen[p.ID] && (!known || s.knownWithOwnerLocked(p.ID, id, owner)) && s.spatialVisibleWithOwnerLocked(id, p, owner) {
+			if seen != nil {
+				seen[p.ID] = true
+			}
 			out = append(out, clonePlayer(*p))
 		}
 	}
@@ -169,7 +178,7 @@ func (s *Engine) reconcileRemovalLocked(kicked protocol.ElementID) (result error
 	for _, viewer := range players {
 		jobs[viewer.GroupID] = append(jobs[viewer.GroupID], streamJob{viewer, previous[viewer.ID], desired[viewer.ID], kicked})
 	}
-	batches, stats := streamBatch(s.config.Streaming, jobs, planStreamJob)
+	batches, stats := streamBatch(s.encoders, jobs, planStreamJob)
 	s.recordStreamBatch(stats)
 	groups := make([]GroupID, 0, len(batches))
 	for g := range batches {

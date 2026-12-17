@@ -144,9 +144,15 @@ func (s *Engine) applyVehicleRequestOutLocked(ctx Context, player *Player, messa
 		Name: "onVehicleStartExit", Source: message.VehicleID, Group: &group,
 		Arguments: []any{player.ElementID, int(seat), nil, int(message.Door)},
 	}
+	exit := &VehicleStartExitEvent{Context: ctx, Vehicle: s.vehicles[message.VehicleID], Player: clonePlayer(*player), Seat: seat, Door: message.Door}
 	// Gameplay callbacks can call engine APIs, including removing the occupant.
 	s.mu.Unlock()
 	s.events.Trigger(ctx, event)
+	exit.Cancelled = event.Cancelled
+	if h, ok := s.handler.(VehicleStartExitHandler); ok {
+		h.OnVehicleStartExit(exit)
+	}
+	event.Cancelled = event.Cancelled || exit.Cancelled
 	s.mu.Lock()
 	if s.players[player.ID] != player {
 		return protocol.VehicleInOutReply{}, nil, errors.New("vehicle exit: player disconnected")
@@ -262,7 +268,7 @@ func (s *Engine) handlePlayerVehiclePureSyncContext(ctx Context, player *Player,
 		return nil
 	}
 	s.mu.Lock()
-	if s.players[player.ID] != player || player.State != StateJoined || !player.Spawned || player.SyncTimeContext != sync.TimeContext {
+	if (ctx.source != nil && !sameSource(player, *ctx.source)) || s.players[player.ID] != player || player.State != StateJoined || !player.Spawned || player.SyncTimeContext != sync.TimeContext {
 		s.mu.Unlock()
 		return nil
 	}
@@ -296,7 +302,10 @@ func (s *Engine) handlePlayerVehiclePureSyncContext(ctx Context, player *Player,
 	s.dispatcher.publishSync(accepted)
 	s.handler.OnPlayerSync(ctx, accepted)
 	s.checkPickupContacts(ctx, clientID)
-	relayErr := s.replicateVehicleMovement(current, sync)
+	var relayErr error
+	if !ctx.relayed {
+		relayErr = s.replicateVehicleMovement(current, sync)
+	}
 	if !sendReturn {
 		return relayErr
 	}
