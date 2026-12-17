@@ -66,3 +66,80 @@ to the server logger and matching players. Ordinary server logs stay local.
 Repeated diagnostics may be grouped. Forwarding requires a client supporting
 San Andreas Online DebugEvent v2 (packet 110). The native transport exposes
 reliable ordered delivery without a separate chat ordering channel selector.
+
+## Typed server events
+
+Register callbacks from a server lifecycle or gameplay context. Each registration
+belongs to that server and returns a token. For example, with imports
+`github.com/gp-system/mta-sa/api/event` and `github.com/gp-system/mta-sa/server`,
+
+```go
+type chatFilter struct {
+    token event.HandlerToken
+}
+
+func (f *chatFilter) OnServerStart(ctx server.Context) error {
+    token, err := event.OnPlayerChat(ctx,
+        func(ctx server.Context, source server.Player, e *server.PlayerChatEvent) error {
+            if source.Muted {
+                return event.ErrCancel
+            }
+            return nil
+        })
+    f.token = token
+    return err
+}
+
+func (f *chatFilter) OnServerStop(ctx server.Context) {
+    event.Unsubscribe(ctx, f.token)
+}
+```
+
+Pass `&chatFilter{}` to `srv.RegisterHandler` before `srv.Run()`. Callbacks run in
+registration order. Returning `event.ErrCancel` suppresses the default action
+for player commands, player chat, pickup hit/use and vehicle exit requests.
+Other callbacks still run. The server logs ordinary callback errors.
+
+The engine currently emits **OnPlayerJoin, OnPlayerQuit, OnPlayerSpawn,
+OnPlayerWasted, OnPlayerCommand, OnPlayerChat, OnChatMessage,
+OnPlayerResourceStart, OnPickupHit, OnPickupLeave, OnPickupUse, OnPickupSpawn,
+OnPlayerWeaponFire, OnVehicleStartExit and OnShutdown**. Shutdown uses the root element as its
+source. Vehicle exit callbacks run after existing custom exit handlers.
+
+Other built-in registrations, including `OnPlayerVoiceStart`, return a zero
+token and an error matching `errors.Is(err, event.ErrNotImplemented)`.
+Their payload types may evolve as the engine gains support.
+Each built-in event has its own file in `api/event`. For example,
+`player_weapon_switch.go` defines both `PlayerWeaponSwitchEvent` and
+`OnPlayerWeaponSwitch`.
+
+## Parallel event processing
+
+Packet callbacks for different connections can overlap. Protect shared
+application state. For a single connection, gameplay callbacks run in arrival
+order. Handlers for one event still run in registration order. Register initial
+handlers in `OnServerStart`. During a run, `srv.Context()` also provides a
+context for registration from other goroutines. It returns
+`server.ErrServerNotRunning` before startup and `server.ErrServerStopped`
+after shutdown.
+
+```go
+srv, err := server.New(
+    server.WithEventProcessing(server.EventProcessingConfig{
+        Workers: 8, QueueCapacity: 4096,
+    }),
+    server.WithStreaming(server.StreamConfig{
+        Workers: 4, QueueCapacity: 256,
+    }),
+)
+```
+
+By default gameplay uses at least two workers and otherwise follows
+`GOMAXPROCS`. Setting gameplay workers to one serializes packet callbacks.
+Sync relay and stream planning each use up to four workers by default, capped
+at `GOMAXPROCS`. Queue capacities default to 4096 for gameplay and 256 for
+each streaming pool. Saturation blocks admission. Timer callbacks can overlap
+packet processing. For shutdown from a callback use `RequestShutdown`, as
+`Shutdown` waits for callbacks to finish.
+
+See [protocol coverage and benchmark results](PARALLEL.md).
