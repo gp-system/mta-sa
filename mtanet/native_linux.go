@@ -27,6 +27,8 @@ import (
 type Native struct {
 	id               C.ushort
 	events           chan transport.Event
+	stopEvents       chan struct{}
+	stopOnce         sync.Once
 	mu               sync.Mutex
 	started          bool
 	closed           bool
@@ -99,6 +101,7 @@ func New(config Config, logger *slog.Logger) (*Native, error) {
 		traceBytes = 96
 	}
 	driver := &Native{
+		stopEvents:       make(chan struct{}),
 		events:           make(chan transport.Event, 8192),
 		logger:           logger,
 		packetTrace:      config.PacketTrace,
@@ -140,20 +143,23 @@ func New(config Config, logger *slog.Logger) (*Native, error) {
 
 func (n *Native) Events() <-chan transport.Event { return n.events }
 
-func (n *Native) Start(context.Context) error {
+func (n *Native) Start(ctx context.Context) error {
 	n.mu.Lock()
 	defer n.mu.Unlock()
 	if n.closed {
 		return fmt.Errorf("native transport is closed")
 	}
 	if !n.started {
+		context.AfterFunc(ctx, n.stopReceiving)
 		C.call_start(n.id)
 		n.started = true
 	}
 	return nil
 }
 
+func (n *Native) stopReceiving() { n.stopOnce.Do(func() { close(n.stopEvents) }) }
 func (n *Native) Stop() error {
+	n.stopReceiving()
 	n.mu.Lock()
 	if n.closed {
 		n.mu.Unlock()
@@ -268,5 +274,8 @@ func goMTAPacketCallback(packetID C.uchar, address C.uint64_t, payload *C.char, 
 		pingValue = *event.Ping
 	}
 	driver.tracePacket("in", event.ClientID, event.PacketID, event.Payload, "ping_ms", pingValue)
-	driver.events <- event
+	select {
+	case driver.events <- event:
+	case <-driver.stopEvents:
+	}
 }
